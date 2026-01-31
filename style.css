@@ -1,0 +1,275 @@
+:root {
+    --primary-color: #00e676;
+    --dim-color: #006b36;
+    --bg-color: #050505;
+    --alert-color: #ff3333;
+    --font-main: 'VT323', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%), linear-gradient(90deg, rgba(255,0,0,0.06), rgba(0,255,0,0.02), rgba(0,0,255,0.06));
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.monitor-frame {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,1) 100%);
+    pointer-events: none;
+    z-index: 11;
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.terminal-loader p { margin-bottom: 5px; }
+.blink { animation: blinker 1s linear infinite; }
+
+.loading-bar-container {
+    width: 300px;
+    height: 20px;
+    border: 2px solid var(--primary-color);
+    margin-top: 20px;
+    padding: 2px;
+}
+
+.loading-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    animation: loadProgress 2.5s ease-in-out forwards;
+}
+
+@keyframes loadProgress {
+    0% { width: 0%; }
+    40% { width: 30%; }
+    70% { width: 80%; }
+    100% { width: 100%; }
+}
+
+@keyframes blinker { 50% { opacity: 0; } }
+
+.main-container {
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid var(--primary-color);
+    padding: 2rem;
+    position: relative;
+    z-index: 20;
+    background: rgba(0, 20, 0, 0.9);
+    box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
+}
+
+.game-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 0 var(--dim-color);
+    border-bottom: 1px solid var(--dim-color);
+    padding-bottom: 10px;
+}
+
+.system-msg {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.info-text {
+    text-align: center;
+    font-size: 1rem;
+    color: #88ffaa;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.hidden { display: none !important; }
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 2rem;
+    background: rgba(0,0,0,0.5);
+}
+
+.prompt { font-size: 1.5rem; padding-left: 10px; }
+
+input[type="text"] {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--primary-color);
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    padding: 10px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.toggle-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 1px solid var(--dim-color);
+    padding: 5px;
+}
+
+.toggle-label { margin-right: 10px; font-weight: bold; }
+
+.cyber-btn {
+    width: 100%;
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 12px;
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: 0.2s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-btn:hover:not(:disabled) {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.cyber-btn:disabled {
+    border-color: var(--dim-color);
+    color: var(--dim-color);
+    cursor: not-allowed;
+}
+
+.cyber-btn-small {
+    background: transparent;
+    border: none;
+    color: var(--dim-color);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+    padding: 5px;
+}
+.cyber-btn-small.active-mode {
+    background-color: var(--primary-color);
+    color: #000;
+}
+.cyber-btn-small:hover { color: var(--primary-color); }
+
+.warning { border-color: var(--alert-color); color: var(--alert-color); }
+.warning:hover { background: var(--alert-color); color: #000; box-shadow: 0 0 15px var(--alert-color); }
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--dim-color);
+    padding-bottom: 5px;
+}
+
+#infinity-notice {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #fffa5b;
+    margin-bottom: 10px;
+}
+
+.turn-display { text-align: center; margin-bottom: 1rem; }
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background-color: var(--dim-color);
+    border: 2px solid var(--dim-color);
+}
+
+.cell {
+    background-color: #080808;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+.cell:hover { background-color: #0f1f0f; }
+
+.mark-img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 5px var(--primary-color));
+}
+
+.cell.winner-cell {
+    background-color: var(--primary-color);
+    animation: cellGlitch 0.2s infinite;
+}
+.cell.winner-cell img {
+    filter: invert(1);
+}
+
+@keyframes cellGlitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.glitch-text {
+    animation: textGlitch 2.5s infinite;
+}
+
+@keyframes textGlitch {
+    0% { text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff; }
+    2% { text-shadow: -2px 2px #ff00ff, 2px -2px #00ffff; transform: skewX(10deg); }
+    4% { text-shadow: none; transform: skewX(0deg); }
+    100% { text-shadow: none; }
+}
+
+@media (max-width: 400px) {
+    .main-container { padding: 1rem; width: 95%; }
+    .game-title { font-size: 2.2rem; }
+}

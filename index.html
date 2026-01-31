@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMBIOTIC TIC-TAC-TOE</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="audio-container">
+        <audio id="sfx-click" src="click.mp3" preload="auto"></audio>
+        <audio id="sfx-win" src="win.mp3" preload="auto"></audio>
+        <audio id="sfx-alert" src="alert.mp3" preload="auto"></audio>
+    </div>
+
+    <div id="loading-screen">
+        <div class="terminal-loader">
+            <p>> INITIALIZING AUDIO DRIVERS...</p>
+            <p>> UPLOADING TACTICAL MODES...</p>
+            <p>> SYSTEM READY...</p>
+            <p class="blink">_</p>
+        </div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <div class="scanlines"></div>
+    <div class="monitor-frame"></div>
+
+    <div class="main-container hidden" id="main-app">
+        <h1 class="game-title">SYMBIOTIC TIC-TAC-TOE</h1>
+
+        <div id="login-screen">
+            <p class="system-msg">IDENTIFY YOURSELF</p>
+            <div class="input-wrapper">
+                <span class="prompt">></span>
+                <input type="text" id="player-name-input" placeholder="NAME..." maxlength="8" autocomplete="off">
+            </div>
+            <button id="next-btn" class="cyber-btn" disabled>ACCESS SYSTEM</button>
+        </div>
+
+        <div id="mode-screen" class="hidden">
+            <p class="system-msg">SELECT PROTOCOL</p>
+            
+            <div class="toggle-container">
+                <span class="toggle-label">MODE:</span>
+                <button id="rules-toggle-btn" class="cyber-btn-small active-mode" data-rules="classic">CLASSIC</button>
+                <button id="rules-toggle-inf" class="cyber-btn-small" data-rules="infinity">INFINITY (3 MAX)</button>
+            </div>
+
+            <button class="cyber-btn mode-btn" data-mode="cpu">VS AI SYSTEM</button>
+            <button class="cyber-btn mode-btn" data-mode="multi">LOCAL MULTIPLAYER</button>
+            <button id="back-login-btn" class="cyber-btn-small">< LOGOUT</button>
+        </div>
+
+        <div id="difficulty-screen" class="hidden">
+            <p class="system-msg">AI DIFFICULTY LEVEL</p>
+            <button class="cyber-btn diff-btn" data-diff="easy">RECRUIT (RND)</button>
+            <button class="cyber-btn diff-btn" data-diff="hard">VETERAN (GOD)</button>
+            <p class="info-text" id="diff-desc">SELECT DIFFICULTY</p>
+            <button id="back-mode-btn" class="cyber-btn-small">< BACK</button>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <div class="hud">
+                <div class="hud-item">P1: <span id="p1-name">USR</span></div>
+                <div class="hud-item vs-text">VS</div>
+                <div class="hud-item">P2: <span id="p2-name">CPU</span></div>
+            </div>
+            <div class="turn-display">TURN: <span id="turn-indicator" class="blink">X</span></div>
+            <div id="infinity-notice" class="hidden">INFINITY ACTIVE: OLDEST MARK WILL VANISH</div>
+            
+            <div class="game-grid">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <h2 id="result-title" class="glitch-text">MISSION STATUS</h2>
+            <p id="result-msg">WINNER DETECTED</p>
+            
+            <div class="action-buttons">
+                <button id="restart-btn" class="cyber-btn">RETRY MISSION</button>
+                <button id="home-btn" class="cyber-btn warning">ABORT TO HOME</button>
+                <button id="share-x-btn" class="cyber-btn share">
+                    SHARE [X]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
